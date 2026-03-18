@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod01
+  labels:
+    app: test
+spec:
+  containers:
+  - name: nginx
+    image: nginx

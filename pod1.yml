@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod4
+spec:
+  containers:
+    - name: cont1
+      image: nginx
+    - name: cont2
+      image: ubuntu
+      command: ["sleep", "3600"]

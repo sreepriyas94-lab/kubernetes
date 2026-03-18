@@ -1,0 +1,27 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cjob
+spec:
+  schedule: "*/5 * * * *"
+  jobTemplate:
+   spec:
+      template:
+        spec:
+          containers:
+          - name: bkp-cont
+            image: busybox
+            command: ["/bin/sh", "-c", "cp /data/* /backup/"]
+            volumeMounts:
+            - name: datavol
+              mountPath: /data
+            - name: bkpvol
+              mountPath: /backup
+          restartPolicy: OnFailure
+          volumes:
+          - name: datavol
+            hostPath:
+              path: /mnt/data
+          - name: bkpvol
+            hostPath:
+              path: /mnt/backup
